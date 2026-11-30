@@ -8,7 +8,7 @@
 ****************************************************************************/
 
 
-#ifdef XEUS_LUA_EMSCRIPTEN_WASM_BUILD
+#ifdef __EMSCRIPTEN__
 #include "emscripten.h"
 #else
 #include <thread>
@@ -53,13 +53,13 @@ void setup_xtime(sol::state_view & lua)
 
     time_table["sleep_ms"] = sol::overload(
       [](const double x) {
-#ifdef XEUS_LUA_EMSCRIPTEN_WASM_BUILD
+#ifdef __EMSCRIPTEN__
           emscripten_sleep(x);
 #else
           std::this_thread::sleep_for(std::chrono::milliseconds(int(x+0.5)));
 #endif
       }, [](const int x) {
-#ifdef XEUS_LUA_EMSCRIPTEN_WASM_BUILD
+#ifdef __EMSCRIPTEN__
           emscripten_sleep(x);
 #else
           std::this_thread::sleep_for(std::chrono::milliseconds(x));
