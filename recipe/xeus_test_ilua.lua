@@ -31,7 +31,12 @@ ilua.display.display(custom)
 
 -- time
 local t0 = ilua.time.now()
-assert(ilua.time.time_delta_ms(t0, ilua.time.now()) >= 0)
+ilua.time.sleep_ms(20)
+assert(ilua.time.time_delta_ms(t0, ilua.time.now()) >= 15)
 assert(ilua.time.duration_ms(function() end) >= 0)
+-- scheduling needs to yield to the browser, which the wasm kernel cannot do
+local ok, err = pcall(ilua.time.scheduled_ms, 2, 1, function() end)
+assert(not ok and err:find("not supported in the browser"))
+assert(not pcall(ilua.time.scheduled_fps, 2, 24, function() end))
 
 print("xeus-lua ilua test passed")

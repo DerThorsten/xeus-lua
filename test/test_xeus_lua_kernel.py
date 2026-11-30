@@ -574,6 +574,17 @@ class XeusLuaTests(jupyter_kernel_test.KernelTests):
             assert(ilua.time.time_delta_ms(t0, ilua.time.now()) >= 15)
             assert(ilua.time.duration_ms(function() end) >= 0)
             """,
+            # scheduling
+            """
+            local iters = {}
+            local d = ilua.time.duration_ms(function()
+                ilua.time.scheduled_ms(3, 10, function(iter) iters[#iters + 1] = iter end)
+            end)
+            assert(#iters == 3 and iters[3] == 3)
+            assert(d >= 25)
+            ilua.time.scheduled_fps(2, 100, function() end)
+            assert(time_begin == nil and delta == nil and dd == nil)
+            """,
             # pprint works on nested data
             """
             assert(type(pprint.pprint_str({a = {b = {1, 2}}})) == "string")
