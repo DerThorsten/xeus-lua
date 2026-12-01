@@ -389,7 +389,7 @@ namespace xlua
             XEUS_LUA_VERSION,
             "lua",
             lua_version,
-            "text/x-luasrc",
+            "text/x-lua",
             ".lua"
         );
         result["banner"] = "xlua";
